@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ControlCash – Gestão financeira pessoal moderna. Controle receitas, despesas, metas e relatórios em um só lugar." />
+  <meta name="theme-color" content="#0a0a0f" />
+  <title>ControlCash – Gestão Financeira Pessoal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Menu principal">
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="8" fill="url(#logoGrad)"/>
+          <path d="M8 14h4l2-5 3 10 2-5h3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28">
+              <stop offset="0%" stop-color="#00d68f"/>
+              <stop offset="100%" stop-color="#0095ff"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="logo-text">ControlCash</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <ul>
+        <li><button class="nav-item active" data-page="dashboard" aria-current="page">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </button></li>
+        <li><button class="nav-item" data-page="transacoes">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+          <span>Transações</span>
+          <span class="nav-badge" id="badge-transacoes">0</span>
+        </button></li>
+        <li><button class="nav-item" data-page="receitas">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12l7-7 7 7"/></svg>
+          <span>Receitas</span>
+        </button></li>
+        <li><button class="nav-item" data-page="despesas">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M5 12l7 7 7-7"/></svg>
+          <span>Despesas</span>
+        </button></li>
+      </ul>
+
+      <div class="nav-section-label">Análises</div>
+      <ul>
+        <li><button class="nav-item" data-page="metas">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+          <span>Metas</span>
+        </button></li>
+        <li><button class="nav-item" data-page="relatorios">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          <span>Relatórios</span>
+        </button></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">K</div>
+        <div class="user-info">
+          <span class="user-name">Kadu Dev</span>
+          <span class="user-plan">Plano Grátis</span>
+        </div>
+        <button class="btn-icon" aria-label="Configurações" title="Configurações">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- OVERLAY MOBILE -->
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="mainContent">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button class="btn-icon menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topbar-title" id="pageTitle">Dashboard</div>
+      <div class="topbar-actions">
+        <div class="period-selector">
+          <button class="period-btn active" data-period="mes">Este mês</button>
+          <button class="period-btn" data-period="trimestre">Trimestre</button>
+          <button class="period-btn" data-period="ano">Ano</button>
+        </div>
+        <button class="btn-primary" id="btnNovaTransacao">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Nova</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- PAGES -->
+    <div class="pages-container">
+
+      <!-- ===== DASHBOARD ===== -->
+      <section class="page active" id="page-dashboard" aria-label="Dashboard financeiro">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Olá, Kadu 👋</h1>
+            <p class="page-subtitle">Aqui está um resumo das suas finanças</p>
+          </div>
+          <div class="date-display" id="currentDate"></div>
+        </div>
+
+        <!-- KPI CARDS -->
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-saldo">
+            <div class="kpi-header">
+              <span class="kpi-label">Saldo Total</span>
+              <div class="kpi-icon-wrap kpi-icon-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpiSaldo">R$ 0,00</div>
+            <div class="kpi-trend" id="kpiSaldoTrend">
+              <svg class="trend-icon" viewBox="0 0 16 16" fill="none"><path d="M3 10l4-4 3 3 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span>—</span>
+            </div>
+          </div>
+
+          <div class="kpi-card kpi-receitas">
+            <div class="kpi-header">
+              <span class="kpi-label">Receitas do mês</span>
+              <div class="kpi-icon-wrap kpi-icon-emerald">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12l7-7 7 7"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value kpi-positive" id="kpiReceitas">R$ 0,00</div>
+            <div class="kpi-trend positive" id="kpiReceitasTrend">
+              <span>0 transações</span>
+            </div>
+          </div>
+
+          <div class="kpi-card kpi-despesas">
+            <div class="kpi-header">
+              <span class="kpi-label">Despesas do mês</span>
+              <div class="kpi-icon-wrap kpi-icon-red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M5 12l7 7 7-7"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value kpi-negative" id="kpiDespesas">R$ 0,00</div>
+            <div class="kpi-trend negative" id="kpiDespesasTrend">
+              <span>0 transações</span>
+            </div>
+          </div>
+
+          <div class="kpi-card kpi-economia">
+            <div class="kpi-header">
+              <span class="kpi-label">Taxa de Economia</span>
+              <div class="kpi-icon-wrap kpi-icon-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpiEconomia">0%</div>
+            <div class="kpi-trend" id="kpiEconomiaTrend"><span>do total recebido</span></div>
+          </div>
+        </div>
+
+        <!-- CHART + RECENT -->
+        <div class="dashboard-grid">
+          <div class="card chart-card">
+            <div class="card-header">
+              <h2 class="card-title">Fluxo de Caixa</h2>
+              <div class="chart-legend">
+                <span class="legend-dot green"></span> Receitas
+                <span class="legend-dot red"></span> Despesas
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="fluxoChart" aria-label="Gráfico de fluxo de caixa"></canvas>
+            </div>
+          </div>
+
+          <div class="card donut-card">
+            <div class="card-header">
+              <h2 class="card-title">Por Categoria</h2>
+            </div>
+            <div class="donut-wrapper">
+              <canvas id="categoriaChart" aria-label="Gráfico por categoria"></canvas>
+              <div class="donut-center" id="donutCenter">
+                <span class="donut-value">—</span>
+                <span class="donut-label">Total</span>
+              </div>
+            </div>
+            <div class="donut-legend" id="donutLegend"></div>
+          </div>
+        </div>
+
+        <!-- RECENT TRANSACTIONS -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Transações Recentes</h2>
+            <button class="btn-link" data-page="transacoes">Ver todas</button>
+          </div>
+          <div class="transactions-list" id="recentTransactions">
+            <div class="empty-state">
+              <div class="empty-icon">💳</div>
+              <p>Nenhuma transação ainda</p>
+              <button class="btn-primary btn-sm" id="btnEmptyDash">Adicionar primeira transação</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TRANSAÇÕES ===== -->
+      <section class="page" id="page-transacoes" aria-label="Todas as transações">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Transações</h1>
+            <p class="page-subtitle">Gerencie todas as suas movimentações</p>
+          </div>
+          <button class="btn-primary" id="btnAddTransacao">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nova transação
+          </button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" class="search-input" id="searchTransacoes" placeholder="Buscar transação…" aria-label="Buscar transação" />
+          </div>
+          <div class="filter-chips">
+            <button class="chip active" data-filter="todas">Todas</button>
+            <button class="chip" data-filter="receita">Receitas</button>
+            <button class="chip" data-filter="despesa">Despesas</button>
+          </div>
+          <button class="btn-outline btn-export" id="btnExport">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Exportar CSV
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="transactions-list" id="allTransactions">
+            <div class="empty-state">
+              <div class="empty-icon">🔍</div>
+              <p>Nenhuma transação encontrada</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== RECEITAS ===== -->
+      <section class="page" id="page-receitas" aria-label="Receitas">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Receitas</h1>
+            <p class="page-subtitle">Acompanhe todas as suas entradas</p>
+          </div>
+          <button class="btn-primary btn-receita" id="btnAddReceita">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nova receita
+          </button>
+        </div>
+
+        <div class="stats-bar" id="receitasStats"></div>
+
+        <div class="card">
+          <div class="transactions-list" id="listReceitas">
+            <div class="empty-state">
+              <div class="empty-icon">💰</div>
+              <p>Nenhuma receita registrada</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== DESPESAS ===== -->
+      <section class="page" id="page-despesas" aria-label="Despesas">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Despesas</h1>
+            <p class="page-subtitle">Controle todos os seus gastos</p>
+          </div>
+          <button class="btn-primary btn-despesa" id="btnAddDespesa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nova despesa
+          </button>
+        </div>
+
+        <div class="stats-bar" id="despesasStats"></div>
+
+        <div class="card">
+          <div class="transactions-list" id="listDespesas">
+            <div class="empty-state">
+              <div class="empty-icon">📊</div>
+              <p>Nenhuma despesa registrada</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== METAS ===== -->
+      <section class="page" id="page-metas" aria-label="Metas financeiras">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Metas</h1>
+            <p class="page-subtitle">Defina e acompanhe seus objetivos financeiros</p>
+          </div>
+          <button class="btn-primary" id="btnAddMeta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nova meta
+          </button>
+        </div>
+        <div class="metas-grid" id="metasGrid">
+          <div class="empty-state card">
+            <div class="empty-icon">🎯</div>
+            <p>Nenhuma meta criada ainda</p>
+            <button class="btn-primary btn-sm" id="btnEmptyMeta">Criar primeira meta</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== RELATÓRIOS ===== -->
+      <section class="page" id="page-relatorios" aria-label="Relatórios">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Relatórios</h1>
+            <p class="page-subtitle">Análises detalhadas das suas finanças</p>
+          </div>
+        </div>
+
+        <div class="relatorios-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Evolução Mensal</h2>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="evolucaoChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Despesas por Categoria</h2>
+            </div>
+            <div class="chart-wrapper chart-bar">
+              <canvas id="categoriaBarChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card report-summary">
+            <div class="card-header">
+              <h2 class="card-title">Resumo do Período</h2>
+            </div>
+            <div id="reportSummary" class="report-content"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Top Gastos</h2>
+            </div>
+            <div id="topGastos" class="top-gastos-list"></div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /pages-container -->
+  </main>
+
+  <!-- MODAL TRANSAÇÃO -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Nova Transação</h2>
+        <button class="btn-icon modal-close" id="modalClose" aria-label="Fechar modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-type-tabs">
+        <button class="type-tab active" data-type="receita" id="tabReceita">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4v12M4 10l6-6 6 6"/></svg>
+          Receita
+        </button>
+        <button class="type-tab" data-type="despesa" id="tabDespesa">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 16V4M4 10l6 6 6-6"/></svg>
+          Despesa
+        </button>
+      </div>
+
+      <form class="modal-form" id="transacaoForm" novalidate>
+        <input type="hidden" id="editId" value="" />
+
+        <div class="form-group">
+          <label class="form-label" for="inputDescricao">Descrição *</label>
+          <input type="text" class="form-control" id="inputDescricao" placeholder="Ex: Salário, Aluguel…" required autocomplete="off" />
+          <span class="form-error" id="erroDescricao">Campo obrigatório</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="inputValor">Valor (R$) *</label>
+            <input type="text" class="form-control" id="inputValor" placeholder="0,00" required autocomplete="off" inputmode="decimal" />
+            <span class="form-error" id="erroValor">Valor inválido</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inputData">Data *</label>
+            <input type="date" class="form-control" id="inputData" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputCategoria">Categoria</label>
+          <select class="form-control" id="inputCategoria">
+            <option value="">Selecione…</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputNota">Nota (opcional)</label>
+          <textarea class="form-control" id="inputNota" rows="2" placeholder="Observações…"></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-outline" id="btnCancelar">Cancelar</button>
+          <button type="submit" class="btn-primary" id="btnSalvar">Salvar transação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL META -->
+  <div class="modal-backdrop" id="modalMetaBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalMetaTitle" hidden>
+    <div class="modal" id="modalMeta">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalMetaTitle">Nova Meta</h2>
+        <button class="btn-icon modal-close" id="modalMetaClose" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form class="modal-form" id="metaForm" novalidate>
+        <input type="hidden" id="editMetaId" value="" />
+        <div class="form-group">
+          <label class="form-label" for="inputMetaNome">Nome da meta *</label>
+          <input type="text" class="form-control" id="inputMetaNome" placeholder="Ex: Viagem, Emergência…" required autocomplete="off" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="inputMetaValor">Valor alvo (R$) *</label>
+            <input type="text" class="form-control" id="inputMetaValor" placeholder="0,00" required inputmode="decimal" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inputMetaAtual">Já guardei (R$)</label>
+            <input type="text" class="form-control" id="inputMetaAtual" placeholder="0,00" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="inputMetaEmoji">Emoji</label>
+            <input type="text" class="form-control" id="inputMetaEmoji" placeholder="🎯" maxlength="2" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inputMetaDeadline">Prazo</label>
+            <input type="date" class="form-control" id="inputMetaDeadline" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline" id="btnCancelarMeta">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar meta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-ZwR1/gSZM3ai6vCdI+LVF1zSq/5HznD3oD+sCoJrzXJ+yKen9RfQ1ua2/PNBD7NqchXhh/D8ou57c459wqw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="./assets/script.js"></script>
+</body>
+</html>
